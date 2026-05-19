@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Best Nail Art Studio & Nail Technician Academy | Priyanka's Nails Art Shop & Academy</title>
+  <meta name="description" content="Priyanka's Nails Art Shop & Academy offers premium nail art services, bridal nail extensions, and professional nail technician training. Share your valuable Google review with us." />
+  <meta name="keywords" content="nail art studio, nail technician academy, bridal nail extensions, nail art training, professional nail artist" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #FF1493;
+      --secondary: #FFC0CB;
+      --accent: #ffffff;
+      --text: #333333;
+      --deep-pink: #C2185B;
+      --hot-pink: #FF4081;
+      --pale: #FFF0F5;
+      --pale2: #FFE4EF;
+      --gold: #FFD700;
+      --shadow-pink: rgba(255, 20, 147, 0.18);
+      --shadow-deep: rgba(194, 24, 91, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--pale);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── Glitter Canvas ─── */
+    #glitter-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    /* ─── Background Mesh ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 15% 10%, rgba(255,192,203,0.45) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 85% 85%, rgba(255,20,147,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 50% 50%, rgba(255,240,245,0.8) 0%, transparent 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ─── Wrapper ─── */
+    .wrapper { position: relative; z-index: 1; }
+
+    /* ─── Header ─── */
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 180px; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+      border-radius: 2px;
+    }
+
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 110px; height: 110px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--hot-pink) 50%, var(--deep-pink) 100%);
+      border-radius: 50%;
+      box-shadow: 0 8px 32px var(--shadow-pink), 0 2px 8px rgba(0,0,0,0.1);
+      margin: 0 auto 24px;
+      animation: floatLogo 4s ease-in-out infinite;
+      position: relative;
+    }
+
+    .logo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      z-index: -1;
+      opacity: 0.5;
+      animation: pulse-ring 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse-ring {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 0.15; }
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .logo-wrap svg { width: 56px; height: 56px; }
+
+    .brand-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--hot-pink));
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 5px 18px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px var(--shadow-pink);
+      animation: fadeDown 0.8s ease both;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 5vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 14px;
+      animation: fadeDown 0.9s ease 0.1s both;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--deep-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subheading {
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      color: #777;
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.7;
+      font-weight: 400;
+      animation: fadeDown 1s ease 0.2s both;
+    }
+
+    /* ─── Stars Row ─── */
+    .stars-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 22px 0 0;
+      animation: fadeDown 1s ease 0.35s both;
+    }
+
+    .stars-row span {
+      font-size: 1.5rem;
+      animation: starPop 0.5s ease both;
+    }
+
+    .stars-row span:nth-child(1) { animation-delay: 0.4s; }
+    .stars-row span:nth-child(2) { animation-delay: 0.5s; }
+    .stars-row span:nth-child(3) { animation-delay: 0.6s; }
+    .stars-row span:nth-child(4) { animation-delay: 0.7s; }
+    .stars-row span:nth-child(5) { animation-delay: 0.8s; }
+
+    @keyframes starPop {
+      from { transform: scale(0) rotate(-30deg); opacity: 0; }
+      to   { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    /* ─── Section Label ─── */
+    .section-label {
+      text-align: center;
+      padding: 48px 20px 10px;
+      animation: fadeUp 0.8s ease 0.3s both;
+    }
+
+    .section-label h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 3.5vw, 1.9rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .section-label p {
+      font-size: 0.95rem;
+      color: #999;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px auto 0;
+    }
+
+    .divider-line {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--secondary));
+      border-radius: 2px;
+    }
+
+    .divider-line.right {
+      background: linear-gradient(90deg, var(--secondary), transparent);
+    }
+
+    .divider-gem { font-size: 1rem; }
+
+    /* ─── Cards Grid ─── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 980px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    .review-card {
+      background: #fff;
+      border: 2px solid transparent;
+      border-radius: 20px;
+      padding: 28px 24px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(255,20,147,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      animation: cardFadeIn 0.7s ease both;
+    }
+
+    .review-card:nth-child(1) { animation-delay: 0.1s; }
+    .review-card:nth-child(2) { animation-delay: 0.2s; }
+    .review-card:nth-child(3) { animation-delay: 0.3s; }
+    .review-card:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .review-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,192,203,0.08), rgba(255,20,147,0.04));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .review-card:hover { transform: translateY(-6px); box-shadow: 0 14px 40px var(--shadow-pink); border-color: var(--secondary); }
+    .review-card:hover::before { opacity: 1; }
+
+    .review-card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 8px 32px var(--shadow-pink), inset 0 0 0 1px var(--primary);
+    }
+
+    .review-card.selected::before { opacity: 1; }
+
+    .card-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--pale2), var(--secondary));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      transition: background 0.3s;
+    }
+
+    .review-card.selected .card-icon,
+    .review-card:hover .card-icon {
+      background: linear-gradient(135deg, var(--primary), var(--hot-pink));
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .card-stars { font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 12px; color: var(--gold); }
+
+    .card-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 50px;
+      background: var(--pale2);
+      color: var(--primary);
+      letter-spacing: 0.4px;
+    }
+
+    .copy-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--hot-pink) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 22px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+      box-shadow: 0 4px 14px var(--shadow-pink);
+      width: 100%;
+      justify-content: center;
+    }
+
+    .copy-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px var(--shadow-deep); }
+    .copy-btn:active { transform: scale(0.97); }
+
+    .selected-badge {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--hot-pink));
+      color: #fff;
+      border-radius: 50%;
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .review-card.selected .selected-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ─── Keywords Scroll ─── */
+    .keywords-section {
+      text-align: center;
+      padding: 16px 20px 32px;
+    }
+
+    .keywords-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #bbb;
+      margin-bottom: 14px;
+    }
+
+    .keywords-scroll {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .kw-chip {
+      padding: 7px 18px;
+      border-radius: 50px;
+      border: 1.5px solid var(--secondary);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: #fff;
+      cursor: default;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+      animation: fadeIn 0.5s ease both;
+    }
+
+    .kw-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* ─── Submit Section ─── */
+    .submit-section {
+      text-align: center;
+      padding: 32px 20px 48px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .submit-card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 44px 36px;
+      box-shadow: 0 8px 40px var(--shadow-pink);
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.8s ease 0.4s both;
+    }
+
+    .submit-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--secondary), var(--pale2));
+      opacity: 0.5;
+    }
+
+    .submit-card::after {
+      content: '';
+      position: absolute;
+      bottom: -30px; left: -30px;
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pale2), var(--secondary));
+      opacity: 0.4;
+    }
+
+    .submit-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      animation: floatLogo 3s ease-in-out infinite;
+    }
+
+    .submit-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .submit-card p {
+      font-size: 0.92rem;
+      color: #888;
+      line-height: 1.7;
+      margin-bottom: 26px;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--deep-pink) 0%, var(--primary) 50%, var(--hot-pink) 100%);
+      background-size: 200% auto;
+      color: #fff;
+      border: none;
+      border-radius: 60px;
+      padding: 18px 44px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 30px var(--shadow-deep);
+      transition: background-position 0.4s, transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+      justify-content: center;
+      max-width: 360px;
+    }
+
+    .submit-btn:hover {
+      background-position: right center;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(194,24,91,0.35);
+    }
+
+    .submit-btn:active { transform: scale(0.98); }
+
+    .reset-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: #ccc;
+      cursor: pointer;
+      text-decoration: underline;
+      transition: color 0.2s;
+    }
+
+    .reset-link:hover { color: var(--primary); }
+
+    /* ─── Toast ─── */
+    #toast {
+      position: fixed;
+      bottom: 90px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: linear-gradient(135deg, var(--primary), var(--hot-pink));
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      box-shadow: 0 8px 30px var(--shadow-deep);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ─── WhatsApp Btn ─── */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 26px; right: 22px;
+      background: #25D366;
+      color: #fff;
+      border-radius: 50%;
+      width: 58px; height: 58px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      z-index: 9000;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: waPop 1s ease 1.2s both;
+    }
+
+    @keyframes waPop {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.12) rotate(5deg);
+      box-shadow: 0 10px 30px rgba(37,211,102,0.5);
+    }
+
+    .whatsapp-btn svg { width: 28px; height: 28px; }
+
+    /* ─── Footer ─── */
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid rgba(255,192,203,0.4);
+      background: #fff;
+      font-size: 0.82rem;
+      color: #bbb;
+      font-weight: 500;
+    }
+
+    footer span { color: var(--primary); }
+
+    /* ─── Animations ─── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 600px) {
+      .cards-grid { grid-template-columns: 1fr; gap: 16px; }
+      .submit-card { padding: 32px 22px; }
+      .submit-btn { padding: 16px 28px; font-size: 0.95rem; }
+      header { padding: 40px 16px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="glitter-canvas"></canvas>
+
+<div class="wrapper">
+
+  <!-- ─── Header ─── -->
+  <header>
+    <div class="logo-wrap">
+      <!-- Nail Polish SVG Icon -->
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="24" y="18" width="16" height="28" rx="5" fill="white" fill-opacity="0.95"/>
+        <rect x="27" y="10" width="10" height="11" rx="3" fill="white" fill-opacity="0.7"/>
+        <rect x="30" y="6" width="4" height="6" rx="2" fill="white" fill-opacity="0.6"/>
+        <rect x="26" y="22" width="12" height="3" rx="1.5" fill="#FF69B4" fill-opacity="0.4"/>
+        <rect x="24" y="35" width="16" height="11" rx="3" fill="#FF1493" fill-opacity="0.25"/>
+        <ellipse cx="42" cy="20" rx="6" ry="6" fill="white" fill-opacity="0.3"/>
+        <text x="39" y="23" font-size="8" fill="white">✨</text>
+      </svg>
+    </div>
+
+    <div class="brand-badge">💅 Premium Nail Studio & Academy</div>
+
+    <h1>Thank You for Choosing<br><span>Priyanka's Nails Art Shop & Academy</span></h1>
+
+    <p class="subheading">Your beautiful review inspires us to create more stunning nail art and empower future nail artists.</p>
+
+    <div class="stars-row">
+      <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+    </div>
+  </header>
+
+  <!-- ─── Review Cards Section ─── -->
+  <div class="section-label">
+    <h2>Choose Your Review</h2>
+    <p>Click any card below to instantly copy the review text to your clipboard.</p>
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-gem">💎</span>
+      <div class="divider-line right"></div>
+    </div>
+  </div>
+
+  <div class="cards-grid" id="cardsGrid">
+
+    <div class="review-card" data-review="Best Nail Art Studio in Town! Priyanka's Nails Art Shop & Academy is absolutely stunning. The nail art designs are creative, precise, and long-lasting. Highly recommended for anyone who wants beautiful, professional nails!" onclick="selectCard(this)">
+      <div class="selected-badge">✓</div>
+      <div class="card-icon">🌸</div>
+      <div class="card-title">Best Nail Art Studio in Town</div>
+      <div class="card-stars">★★★★★</div>
+      <div class="card-keywords">
+        <span class="chip">Best Nail Art Studio</span>
+        <span class="chip">Creative Designs</span>
+        <span class="chip">Professional</span>
+      </div>
+      <button class="copy-btn" onclick="event.stopPropagation(); selectCard(this.closest('.review-card'))">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Copy This Review
+      </button>
+    </div>
+
+    <div class="review-card" data-review="Professional Nail Art Training Academy! I enrolled in Priyanka's Nail Technician course and it was life-changing. The training is thorough, hands-on, and truly professional. My career in nail artistry started here!" onclick="selectCard(this)">
+      <div class="selected-badge">✓</div>
+      <div class="card-icon">🎓</div>
+      <div class="card-title">Professional Nail Art Training Academy</div>
+      <div class="card-stars">★★★★★</div>
+      <div class="card-keywords">
+        <span class="chip">Nail Technician Course</span>
+        <span class="chip">Top Academy</span>
+        <span class="chip">Training</span>
+      </div>
+      <button class="copy-btn" onclick="event.stopPropagation(); selectCard(this.closest('.review-card'))">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Copy This Review
+      </button>
+    </div>
+
+    <div class="review-card" data-review="Best Bridal Nail Extension Services! My bridal nails from Priyanka's were absolutely perfect. The extensions looked flawless throughout my entire wedding day. Beautiful designs, amazing quality, and a wonderful experience!" onclick="selectCard(this)">
+      <div class="selected-badge">✓</div>
+      <div class="card-icon">💍</div>
+      <div class="card-title">Best Bridal Nail Extension Services</div>
+      <div class="card-stars">★★★★★</div>
+      <div class="card-keywords">
+        <span class="chip">Bridal Extensions</span>
+        <span class="chip">Nail Extensions Expert</span>
+        <span class="chip">Bridal</span>
+      </div>
+      <button class="copy-btn" onclick="event.stopPropagation(); selectCard(this.closest('.review-card'))">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Copy This Review
+      </button>
+    </div>
+
+    <div class="review-card" data-review="Highly Recommended Nail Technician Course! Priyanka's Nail Technician Academy offers the most comprehensive and affordable nail art training. The instructors are expert, patient, and passionate. I now run my own successful nail studio!" onclick="selectCard(this)">
+      <div class="selected-badge">✓</div>
+      <div class="card-icon">🏆</div>
+      <div class="card-title">Highly Recommended Nail Technician Course</div>
+      <div class="card-stars">★★★★★</div>
+      <div class="card-keywords">
+        <span class="chip">Nail Technician</span>
+        <span class="chip">Affordable Training</span>
+        <span class="chip">Recommended</span>
+      </div>
+      <button class="copy-btn" onclick="event.stopPropagation(); selectCard(this.closest('.review-card'))">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Copy This Review
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ─── Keywords Section ─── -->
+  <div class="keywords-section">
+    <div class="keywords-label">✨ Suggested Keywords</div>
+    <div class="keywords-scroll">
+      <span class="kw-chip">Best Nail Art Studio</span>
+      <span class="kw-chip">Best Nail Extension Academy</span>
+      <span class="kw-chip">Professional Nail Artist Training</span>
+      <span class="kw-chip">Affordable Nail Art Services</span>
+      <span class="kw-chip">Bridal Nail Extensions Expert</span>
+      <span class="kw-chip">Top Nail Technician Course</span>
+      <span class="kw-chip">Creative Nail Design Studio</span>
+      <span class="kw-chip">Highly Recommended Nail Academy</span>
+    </div>
+  </div>
+
+  <!-- ─── Submit Section ─── -->
+  <div class="submit-section">
+    <div class="submit-card">
+      <div class="submit-icon">💅</div>
+      <h3>Ready to Share Your Review?</h3>
+      <p>Your kind words help our salon and academy grow and inspire more students to build a successful career in nail artistry.</p>
+      <button class="submit-btn" onclick="submitReview()">
+        ⭐ Submit Google Review
+      </button>
+      <br/>
+      <span class="reset-link" onclick="resetLink()">🔄 Change Google Review Link</span>
+    </div>
+  </div>
+
+</div><!-- end .wrapper -->
+
+<!-- ─── Toast ─── -->
+<div id="toast">✅ Review text copied! Now click Submit Review.</div>
+
+<!-- ─── WhatsApp Button ─── -->
+<a class="whatsapp-btn"
+   href="https://wa.me/?text=Hello%20Priyanka%27s%20Nails%20Art%20Shop%20%26%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20your%20nail%20services%20and%20courses."
+   target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.668 4.61 1.832 6.51L4 29l7.695-1.803A12.94 12.94 0 0016 27c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 22a10.93 10.93 0 01-5.57-1.527l-.4-.236-4.57 1.07 1.1-4.44-.261-.418A10.944 10.944 0 015 15C5 8.925 9.925 4 16 4s11 4.925 11 11-4.925 10-11 10zm6.02-7.73c-.328-.164-1.94-.957-2.24-1.066-.3-.11-.518-.164-.736.164-.22.328-.847 1.066-.038 1.284 1.22.218 2.46.31.1.437.49.874.98 1.31 1.47 1.31.437 0 .655-.328.874-.546.219-.218.437-.273.655-.164.219.11 1.75.82 2.05.984.3.164.5.246.573.38.073.137.073.8-.182 1.57-.255.77-1.5 1.48-2.08 1.53-.58.054-1.13.218-3.79-1.05-3.22-1.5-5.26-4.74-5.42-4.96-.163-.22-1.33-1.77-1.33-3.37s.837-2.39 1.135-2.71c.297-.328.655-.41.873-.41h.655c.218 0 .436.012.636.5.2.492.764 1.858.836 1.967.073.11.11.237.037.383z"/>
+  </svg>
+</a>
+
+<!-- ─── Footer ─── -->
+<footer>
+  © 2026 <span>Priyanka's Nails Art Shop & Academy</span> | Designed with <span>❤️</span> Love
+</footer>
+
+<!-- ─── Glitter Script ─── -->
+<script>
+  // ── Glitter Canvas ──
+  const canvas = document.getElementById('glitter-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = document.body.scrollHeight;
+  }
+
+  function createParticle() {
+    return {
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2.5 + 0.5,
+      alpha: Math.random(),
+      speed: Math.random() * 0.4 + 0.1,
+      color: ['#FF1493','#FFC0CB','#FFD700','#FF69B4','#fff'][Math.floor(Math.random() * 5)],
+      twinkle: Math.random() * Math.PI * 2,
+    };
+  }
+
+  for (let i = 0; i < 140; i++) particles.push(createParticle());
+
+  function drawGlitter() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.twinkle += 0.04;
+      p.alpha = 0.3 + 0.5 * Math.abs(Math.sin(p.twinkle));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.alpha;
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(drawGlitter);
+  }
+
+  resize();
+  window.addEventListener('resize', () => { resize(); particles = []; for (let i = 0; i < 140; i++) particles.push(createParticle()); });
+  drawGlitter();
+
+  // ── Card Selection & Copy ──
+  function selectCard(card) {
+    document.querySelectorAll('.review-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    const text = card.getAttribute('data-review');
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('✅ Review text copied! Now click Submit Review.');
+    }).catch(() => {
+      // fallback
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('✅ Review text copied! Now click Submit Review.');
+    });
+  }
+
+  // ── Toast ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  // ── Submit Review ──
+  function submitReview() {
+    let link = localStorage.getItem('priyankaReviewLink');
+    if (!link) {
+      link = prompt('📌 Please enter your Google Review link:');
+      if (!link || !link.trim()) {
+        showToast('⚠️ No link entered. Please try again.');
+        return;
+      }
+      link = link.trim();
+      if (!link.startsWith('http')) link = 'https://' + link;
+      localStorage.setItem('priyankaReviewLink', link);
+    }
+    window.open(link, '_blank');
+  }
+
+  function resetLink() {
+    if (confirm('Reset the saved Google Review link?')) {
+      localStorage.removeItem('priyankaReviewLink');
+      showToast('🔄 Link reset. You can enter a new one next time.');
+    }
+  }
+</script>
+
+</body>
+</html>
