@@ -740,8 +740,7 @@
       <button class="submit-btn" onclick="submitReview()">
         ⭐ Submit Google Review
       </button>
-      <br/>
-      <span class="reset-link" onclick="resetLink()">🔄 Change Google Review Link</span>
+
     </div>
   </div>
 
@@ -840,27 +839,13 @@
   }
 
   // ── Submit Review ──
+  const REVIEW_LINK = 'https://www.google.com/search?sca_esv=c64c21fd1a176042&hl=en-IN&sxsrf=ANbL-n58Hb7syThsp2ejY9V3dSHCMtZ58w:1779175865642&q=priyanka%27s+nail+art+shop+bankura+reviews&uds=ALYpb_n7feQ4MqhHz0jmjc0-CSujpEe6dUigAGVVuRkROMOlrXsaDYtQf-Jgm1h-X5J3VHoPUDBNkwaJHgFq-B6sILIXhvLD53oEZp_fc6xt6i0-fAThs2Ze3n1l1CN2NQVzHuWWpxUmUJvrl-X0XCqPf4dxIUH8N6OuLquLS-jY2FZUg5S0NZiBGiXpUA4zfY7-U_7SGlR6FZOzssnNz2l5No7Zh6aOESJ-UQaLpAPopVBU-3pWYY6bGtN3O7LMgFuMnUF3Yr3RrXhhLTDjXItEnu7XgNSVh7TcBL08DKf8HjeCKDBxlQLLjMSQ_cOTt6TFhMF_Wgo8maoRyHR8U42gc1IaOkee6Qml8kXlQrIaderEMR2jMlBpSNEBjJqhoAsV8a3s9s2A1Y5HHB7OFREa6BGvF54UnpwaAMJsZFWcL9gCQGXznmQMEcBR3W-tKWqR0TX_PIxO&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOQtXDKphfEa68qzRD9_Tfq1BGGrro83AI-gwzHHV33YP3cLUPYFrddkJWmpOWOCeUnC-QNnM-1b4U5MnmmiA6dO_10LCMPECcMms-xltcgYh2OZKmNbyszpKU6FeCfu9OW6jO0U%3D&sa=X&ved=2ahUKEwilpdvL6sSUAxX82TgGHeLALTUQk8gLegQIGxAB&ictx=1&biw=406&bih=791&dpr=3#ebo=2'; // 🔁 Replace this with your actual Google Review link
+
   function submitReview() {
-    let link = localStorage.getItem('priyankaReviewLink');
-    if (!link) {
-      link = prompt('📌 Please enter your Google Review link:');
-      if (!link || !link.trim()) {
-        showToast('⚠️ No link entered. Please try again.');
-        return;
-      }
-      link = link.trim();
-      if (!link.startsWith('http')) link = 'https://' + link;
-      localStorage.setItem('priyankaReviewLink', link);
-    }
-    window.open(link, '_blank');
+    window.open(REVIEW_LINK, '_blank');
   }
 
-  function resetLink() {
-    if (confirm('Reset the saved Google Review link?')) {
-      localStorage.removeItem('priyankaReviewLink');
-      showToast('🔄 Link reset. You can enter a new one next time.');
-    }
-  }
+  function resetLink() { /* not used */ }
 </script>
 
 </body>
